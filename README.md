@@ -118,7 +118,7 @@ python scripts/atomic_replace.py rules.json --root /path/to/project --dry-run
 作为 Claude Code / WorkBuddy 等支持 SKILL.md 的助手的用户级技能：
 
 ```bash
-git clone git@github.com:<your-username>/memory-governance.git \
+git clone git@github.com:figi01011/memory-governance.git \
   ~/.workbuddy/skills/memory-governance
 ```
 
