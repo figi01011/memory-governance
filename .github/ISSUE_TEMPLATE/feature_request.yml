@@ -1,0 +1,39 @@
+name: Feature request
+description: A new audit rule, a config preset for another ecosystem, or a workflow improvement
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This project has a deliberate bias: **rules over thresholds**. A new check
+        is preferred over loosening an existing one. If you are proposing a new
+        metric or rule, say what failure mode it catches and how a user would
+        verify it was caught.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - New audit rule / metric
+        - Config preset for another assistant (Cursor, Copilot, Aider, ...)
+        - Workflow or documentation
+        - atomic_replace.py
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What failure mode does this catch?
+      description: Describe the real situation where the current version would miss it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed check or behaviour
+      description: If it is a new metric, describe how it would be computed and what its threshold should be.
+    validations:
+      required: false

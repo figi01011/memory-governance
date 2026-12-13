@@ -1,0 +1,98 @@
+name: audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  self-check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.8", "3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      # The two fixtures are the regression suite: one must FAIL, one must PASS.
+      # Asserting the exit code (not just the text) is what makes this a test.
+      - name: messy-project must FAIL with exit code 1
+        run: |
+          set +e
+          python scripts/memory_audit.py --path examples/messy-project
+          code=$?
+          set -e
+          if [ "$code" -ne 1 ]; then
+            echo "expected exit code 1 from messy-project, got $code"
+            exit 1
+          fi
+
+      - name: demo-project must PASS with exit code 0
+        run: python scripts/memory_audit.py --path examples/demo-project
+
+      - name: path error must exit 2
+        run: |
+          set +e
+          python scripts/memory_audit.py --path /nonexistent-project
+          code=$?
+          set -e
+          if [ "$code" -ne 2 ]; then
+            echo "expected exit code 2 for a missing path, got $code"
+            exit 1
+          fi
+
+      - name: json output must be valid JSON
+        run: |
+          python scripts/memory_audit.py --path examples/demo-project --json > .audit-out.json
+          python -c "import json; d=json.load(open('.audit-out.json')); assert d['ok'] is True; print('json ok', d['first_read_bytes'])"
+
+      - name: baseline save and compare must round-trip
+        run: |
+          python scripts/memory_audit.py --path examples/demo-project --baseline-save .audit-base.json > /dev/null
+          python scripts/memory_audit.py --path examples/demo-project --baseline .audit-base.json --json > .audit-cmp.json
+          python -c "import json; d=json.load(open('.audit-cmp.json')); assert d['delta']['first_read_bytes']==0, d['delta']; print('baseline ok', d['delta'])"
+
+      - name: atomic_replace dry-run must not modify files
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          rules = [{
+              "path": "examples/demo-project/AI-RULES.md",
+              "old": "再 commit、push。",
+              "new": "再 commit、push（dry-run marker）。",
+              "count": 1,
+          }]
+          pathlib.Path("rules.json").write_text(json.dumps(rules, ensure_ascii=False), encoding="utf-8")
+          PY
+          python scripts/atomic_replace.py rules.json --root . --dry-run
+          if grep -q "dry-run marker" examples/demo-project/AI-RULES.md; then
+            echo "dry-run modified a file"
+            exit 1
+          fi
+          echo "dry-run left files untouched"
+
+      - name: atomic_replace applies when assertions hold
+        run: |
+          python scripts/atomic_replace.py rules.json --root .
+          grep -q "dry-run marker" examples/demo-project/AI-RULES.md
+          echo "atomic write applied"
+
+      - name: atomic_replace must abort on a failed assertion
+        run: |
+          set +e
+          python scripts/atomic_replace.py rules.json --root .
+          code=$?
+          set -e
+          if [ "$code" -ne 1 ]; then
+            echo "expected exit code 1 on a repeated (now non-matching) rule, got $code"
+            exit 1
+          fi
+
+      - name: clean workspace temp files
+        if: always()
+        run: rm -f .audit-out.json .audit-base.json .audit-cmp.json rules.json

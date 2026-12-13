@@ -281,8 +281,8 @@ def main():
             metrics["delta_error"] = f"baseline not found: {b}"
 
     if args.baseline_save:
-        Path(args.baseline_save).write_text(
-            json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
+        with open(args.baseline_save, "w", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps(metrics, ensure_ascii=False, indent=2))
 
     if args.json:
         print(json.dumps(metrics, ensure_ascii=False, indent=2))

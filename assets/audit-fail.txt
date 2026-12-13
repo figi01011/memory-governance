@@ -1,0 +1,19 @@
+============================================================
+记忆审计：C:\demo\before\.workbuddy\memory
+------------------------------------------------------------
+文件数 3  总量 32.2KB  峰值 MEMORY.md 21.5KB
+MEMORY.md 21.5KB  余量 -13843 B
+首读 22.2KB  AI-RULES.md 395B + MEMORY.md 22035B + 2026-12-13.md 297B
+      warn ≥28.0KB / error ≥32.0KB
+节号 定义 45 / 引用 2 / 不可达 2
+子目录孤儿 1  旧约定命中 1
+镜像一致：False
+  [warn] peak file MEMORY.md 21.5KB >= 10.0KB
+  [warn] total 32.2KB >= 20.0KB (soft,滚动日志消化)
+  [ERROR] MEMORY.md 21.5KB >= 8.0KB (hard cap)
+  [ERROR] 1 orphan file(s) in subdirectories (sync script glob('*.md') misses them)
+  [ERROR] unreachable section refs: 88.1, 99.2
+  [ERROR] 1 stale convention hit(s)
+  [ERROR] local/repo mirror drift: 2026-12-13.md
+============================================================
+FAIL

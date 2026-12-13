@@ -1,0 +1,64 @@
+name: Bug report
+description: The auditor crashed, or reported something that is actually correct
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Two things make a bug report actionable here:
+        the exact command you ran, and the metric output.
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The exact command, including `--path` and any flags.
+      render: bash
+      placeholder: python scripts/memory_audit.py --path . --json
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Paste the full output. If it crashed, paste the traceback.
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      description: Output of `python --version`.
+      placeholder: "3.14.3"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: OS
+      placeholder: "Windows 11 / Ubuntu 24.04 / macOS 15"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is this?
+      options:
+        - Crash or non-zero exit code I cannot explain
+        - False positive — it flagged something that is correct
+        - False negative — it missed a real problem
+        - Metric does not match what I expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+    validations:
+      required: false

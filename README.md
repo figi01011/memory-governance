@@ -1,10 +1,14 @@
 # memory-governance
 
+**中文** · [English](README.en.md)
+
 > 给 AI 编程助手用的文件式记忆治理技能。把「记忆越攒越乱、接手越读越多」变成一套能测量、能验证、能复现的流程。
 
 你的 AI 助手是不是这样：每次接手先读一堆 `MEMORY.md` 和日志，读了 40KB，还是找不到上次那个决策；日志越写越长，`MEMORY.md` 快撑爆上限；同一个问题在三份文件里重复，改了一处另两处漂移。
 
 这不是「记得不够多」，而是**信息放错了层**。这个 skill 就是治这个的。
+
+![治理前：审计器抓出看板超限、节号断链、孤儿文件、镜像漂移](assets/audit-fail.png)
 
 ## 它解决什么
 
@@ -134,6 +138,25 @@ python ~/.workbuddy/skills/memory-governance/scripts/memory_audit.py --path .
 
 看到 `PASS` 或 `FAIL` 加一张指标表即安装成功。`FAIL` 不代表装错，而是你的记忆系统确实有该修的问题（如看板超限、节号断链、子目录孤儿），正是这个 skill 要帮你发现的。
 
+![治理后：同一项目七项指标全部合规](assets/audit-pass.png)
+
+### 不想动自己的项目？先拿内置样例试
+
+仓库自带两个可运行样例，直接跑就知道这工具在做什么：
+
+```bash
+git clone https://github.com/figi01011/memory-governance.git
+cd memory-governance
+
+# 治理前的项目——预期 FAIL，退出码 1
+python scripts/memory_audit.py --path examples/messy-project
+
+# 治理后的同一项目——预期 PASS，退出码 0
+python scripts/memory_audit.py --path examples/demo-project
+```
+
+两个样例故意做得很小，但每一类缺陷都齐了：看板超硬拦、单文件超软上限、`§N` 断链、旧约定残留、`automations/` 下的孤儿文件、本地与镜像漂移。
+
 **目录结构**：
 
 ```
@@ -145,10 +168,17 @@ memory-governance/
 ├── references/
 │   ├── workflow.md             # 流程详解与风险回退
 │   └── campuscare-case.md      # 真实四轮治理案例
+├── examples/
+│   ├── messy-project/          # 故意违规，预期 FAIL
+│   └── demo-project/           # 治理后，预期 PASS
 └── .memory-audit.json          # 可选：放到你的项目根，免去每次传参
 ```
 
-**平台说明**：Windows 上若 Python 直连 GitHub 超时，是代理未生效所致——本项目的实践是用 `curl` 走系统代理（脚本内已如此处理）；审计与替换脚本本身不联网，无此问题。
+**平台说明**：Windows 上若 Python 直连 GitHub 超时，是代理未生效所致——本项目的实践是用 `curl` 走系统代理；审计与替换脚本本身不联网，无此问题。
+
+## 参与贡献
+
+欢迎 issue 与 PR，尤其欢迎三类：审计器还没覆盖的失败模式、其他生态（Cursor / Copilot / Aider）的配置预设、误报报告。报误报时请附上指标输出，这样能收紧规则，而不是放宽阈值。
 
 ## 适用与不适用
 

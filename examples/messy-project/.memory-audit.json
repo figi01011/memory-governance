@@ -1,0 +1,4 @@
+{
+  "stale_patterns": ["读完\\s*`?memory/"],
+  "skip_logs": false
+}
