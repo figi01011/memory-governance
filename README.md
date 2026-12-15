@@ -1,5 +1,9 @@
 # memory-governance
 
+[![audit](https://github.com/figi01011/memory-governance/actions/workflows/audit.yml/badge.svg)](https://github.com/figi01011/memory-governance/actions/workflows/audit.yml)
+[![python](https://img.shields.io/badge/python-3.8%2B-blue)](https://www.python.org/downloads/)
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 **中文** · [English](README.en.md)
 
 > 给 AI 编程助手用的文件式记忆治理技能。把「记忆越攒越乱、接手越读越多」变成一套能测量、能验证、能复现的流程。

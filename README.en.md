@@ -1,5 +1,9 @@
 # memory-governance
 
+[![audit](https://github.com/figi01011/memory-governance/actions/workflows/audit.yml/badge.svg)](https://github.com/figi01011/memory-governance/actions/workflows/audit.yml)
+[![python](https://img.shields.io/badge/python-3.8%2B-blue)](https://www.python.org/downloads/)
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 [中文](README.md) · **English**
 
 > A file-based memory governance skill for AI coding assistants. Turns "memory piles up and gets messier, every handover reads more" into a process you can measure, verify, and reproduce.
