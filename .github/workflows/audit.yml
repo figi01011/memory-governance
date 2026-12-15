@@ -7,7 +7,11 @@ on:
 
 jobs:
   self-check:
-    runs-on: ubuntu-latest
+    # ubuntu-latest 已解析到 Ubuntu 26.04，actions/setup-python 在该镜像上没有
+    # Python 3.8 x64 的构建，3.8 那条腿在 setup 阶段就红，后面 8 条断言全被跳过——
+    # 看起来像"测试失败"，实际是根本没跑到测试。24.04 对 3.8/3.10/3.12 均有官方构建。
+    # 显式钉镜像而不跟 latest，是为了避免 latest 下次漂移时再静默变红。
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
